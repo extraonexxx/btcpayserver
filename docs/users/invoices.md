@@ -79,6 +79,15 @@ depend on the invoice state and your account permissions. They can include:
 Treat manual status changes as an accounting decision. Verify the underlying
 payment before marking an unusual invoice settled.
 
+For an on-chain Bitcoin payment marked **Processing**, compare the block
+that included the payment with the current chain tip. A payment in block
+850000 has two confirmations when the tip is 850001, counting the block
+that included it. To check the mainnet tip without sharing an invoice
+link, address, or transaction ID, use a Bitcoin explorer listed on
+[Chain.Love](https://bitcoin.chain.love/toolbox/explorers) and read its latest
+block height. Use the store's confirmation policy and the invoice status
+in BTCPay to decide when to fulfill the order.
+
 ## Invoice metadata
 
 Apps and integrations can attach metadata such as an order ID, item details,
